@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>هدية هاجر المميزة 🎁</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <canvas id="ambient-canvas"></canvas>
+
+    <nav class="navbar">
+        <a href="index.html" class="nav-brand">👑 عالم هاجر</a>
+        <ul class="nav-links">
+            <li><a href="index.html">البداية</a></li>
+            <li><a href="letter.html">رسالة محمد</a></li>
+            <li><a href="wishes.html">أمنياتج</a></li>
+            <li><a href="surprise.html" class="active">المفاجأة</a></li>
+        </ul>
+    </nav>
+
+    <main class="container">
+        <div style="text-align: center; max-width: 720px;" class="reveal">
+            <span class="badge-date">🎁 المحطة الأخيرة</span>
+            <h1 class="glow-title" style="font-size: clamp(1.9rem, 4.8vw, 3rem); margin-bottom: 10px;">
+                صندوق هديتج يا هاجر
+            </h1>
+            <p style="color: var(--pink-light); font-size: 1.08rem;">
+                اضغطي على الصندوق أو الزر بالأسفل حتى تنفتح هديتج
+            </p>
+        </div>
+
+        <!-- 3D Gift Box -->
+        <div class="gift-stage reveal">
+            <div class="gift-box-3d" id="gift-box-3d" title="اضغطي لفتح الهدية">
+                <div class="gift-lid">
+                    <div class="gift-bow">🎀</div>
+                </div>
+                <div class="gift-glow-core"></div>
+                <div class="gift-base">
+                    <div class="gift-ribbon-v"></div>
+                    <div class="gift-ribbon-h"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="reveal">
+            <button type="button" class="btn-luxury" id="open-gift-btn">
+                <span>افتحي هديتج يا هاجر</span>
+                <span>✨</span>
+            </button>
+        </div>
+
+        <!-- Final Celebration Card -->
+        <section class="glass-card surprise-reveal-card" id="surprise-reveal-card">
+            <div style="font-size: 2.8rem; margin-bottom: 8px;">🎂💖✨</div>
+            <h2 class="final-quote">
+                «كل عام وإنتِ أجمل هدية بالدنيا يا هجوره — محمد»
+            </h2>
+            <p style="color: #fce8f0; font-size: 1.12rem; line-height: 1.95; max-width: 580px; margin: 0 auto 24px;">
+                مهما قدمت إلج هدايا أو كلام، تبقين إنتِ النعمة الأجمل بحياتي. عسى عامج الـ 15 يكون بداية لأحلى سنين عمرج، وتبقين دائماً منورة الدنيا بوجودج وضحكتج الحلوة.
+            </p>
+            <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+                <button type="button" class="btn-secondary" onclick="launchConfettiBurst(window.innerWidth/2, window.innerHeight/2, 85)">
+                    احتفال مرة ثانية 🎉
+                </button>
+                <a href="index.html" class="btn-luxury">
+                    العودة للبداية 👑
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        عيد ميلاد سعيد يا هاجر — بكل الحب، محمد ❤️
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
