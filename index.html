@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>فوانيس هجوره</title>
+<link href="https://fonts.googleapis.com/css2?family=Lateef:wght@400;700&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}html,body{height:100%;overflow:hidden}
+body{font:1.7rem/1.6 Lateef,serif;color:#fff3df;text-align:center;background:linear-gradient(#030b1f,#0b2c4a 55%,#c96a54 68%,#0a3346 68.3%,#02101c)}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:manipulation}
+header{position:fixed;top:4dvh;width:100%;padding:0 18px;pointer-events:none}h1{font:700 3.6rem/1.5 'Aref Ruqaa',serif;color:#ffd08a;text-shadow:0 0 30px #ff9d4d}
+#line{position:fixed;top:30dvh;width:100%;padding:0 26px;font-size:2rem;pointer-events:none;text-shadow:0 2px 10px #000}#line.a{animation:a 1.4s}@keyframes a{from{opacity:0;transform:translateY(30px);filter:blur(8px)}}
+#end{position:fixed;bottom:2dvh;left:50%;translate:-50%;width:min(94%,540px);max-height:46dvh;overflow:auto;font-size:1.45rem;line-height:1.4;background:#06182bd9;border:1px solid #ffb76b;border-radius:40px 40px 14px 14px;padding:16px 20px;display:none;animation:a 2s}
+button{font:1.6rem Lateef,serif;border:0;border-radius:40px;padding:2px 30px;margin:8px 4px;background:#ffb76b;color:#2a1206;cursor:pointer}
+</style></head><body>
+<canvas></canvas>
+<header><h1>هجوره</h1><div id="hint">المسي الفانوس حتى تطيّرينه</div></header>
+<div id="line" aria-live="polite"></div>
+<div id="end"><p>هاجر، حبيبتي، كل عام وانتي بألف خير، ويا رب تكون 2027 سنة تشبه جمال روحج، وتجيب وياها كل الفرح اللي يستاهله قلبج. أتمنى أشوفج محققة كل أمنياتج، وناجحة بكل خطوة، ومبتسمة بكل يوم. أتمنى أكون من الأشخاص اللي يضيفون السعادة لأيامج، وأبقى سند إلج بالأوقات الصعبة قبل الحلوة. وجودج بحياتي إله مكانة ما تشبه أي أحد، وكل لحظة حلوة تجمعنا أتمنى تتكرر ألف مرة. يا رب تبقى ضحكتج ما تفارقج، وما تشوف عيونج غير الفرح، ونكتب بهالسنة ذكريات أحلى من كل اللي مضى. كل عام وانتي حبيبتي وأجمل تفاصيل أيامي، وإن شاء الله تبقين جزء من كل سنة حلوة جاية بحياتي. أحبج، وسنة سعيدة عليج يا أجمل هاجر تبقين وياي ضلين حبيبتي؟</p><button>إي</button><button>أكيد ♥</button></div></div>
+<script>
+const $=s=>document.querySelector(s),c=$('canvas'),x=c.getContext('2d'),R=(a,b)=>a+Math.random()*(b-a);
+let W,H,n=0,busy=false,sky=[],heart=false,ac;
+function size(){const k=Math.min(devicePixelRatio,2);W=innerWidth;H=innerHeight;c.width=W*k;c.height=H*k;x.setTransform(k,0,0,k,0,0)}size();addEventListener('resize',size);
+const stars=Array.from({length:70},()=>[Math.random(),Math.random()*.6,R(.5,1.8)]);
+const L=['من بين كل الناس… قلبي اختارج إنتي.','ضحكتج تغيّر يومي كله.','وياج حتى السوالف البسيطة تصير ذكرى.','أريد أشوفج دوم مرتاحة ومبتسمة.','وأمنيتي للسنة الجديدة… إنتي.'];
+function lamp(px,py,s,a=1){x.save();x.globalAlpha=a;x.translate(px,py);x.shadowColor='#ff9d4d';x.shadowBlur=s;const g=x.createLinearGradient(0,-s,0,s*.7);g.addColorStop(0,'#e8603c');g.addColorStop(1,'#ffe29a');x.fillStyle=g;x.beginPath();x.moveTo(-s*.45,s*.6);x.bezierCurveTo(-s,-s*1.1,s,-s*1.1,s*.45,s*.6);x.closePath();x.fill();x.restore()}
+function chime(f){ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();[1,1.25,1.5].forEach((m,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.12;o.frequency.value=f*m;g.gain.setValueAtTime(.09,t);g.gain.exponentialRampToValueAtTime(.001,t+1.8);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+1.8)})}
+function finish(){heart=true;$('#line').textContent='';$('#hint').textContent='سنة 2027 وإنتي بقلبي';const s=Math.min(W/42,H/110);
+for(let i=0;i<60;i++){const a=i/60*6.283;sky.push({x:R(0,W),y:H+R(0,300),tx:W/2+16*Math.sin(a)**3*s,ty:H*.31-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))*s,s:R(6,9)})}
+setTimeout(()=>$('#end').style.display='block',3500)}
+c.onpointerdown=e=>{if(heart){sky.push({x:e.clientX,y:e.clientY,v:R(.5,1.2),s:R(10,18)});if(sky.length>130)sky.splice(60,1);return}
+if(busy||Math.hypot(e.clientX-W/2,e.clientY-H*.76)>80)return;busy=true;chime(330+n*55);
+sky.push({x:W/2,y:H*.76,v:1.6,s:46});$('#line').className='';void $('#line').offsetWidth;$('#line').textContent=L[n++];$('#line').className='a';
+setTimeout(()=>{busy=false;if(n==5){busy=true;setTimeout(finish,2000)}},1500)};
+document.querySelectorAll('#q button').forEach(b=>b.onclick=()=>{$('#q').innerHTML='<p>وأنا وياج دوم ♥</p>';chime(523);for(let i=0;i<50;i++)sky.push({x:R(0,W),y:H+R(0,H),v:R(1,2.4),s:R(7,16)})});
+(function loop(t){x.clearRect(0,0,W,H);x.fillStyle='#fff';for(const [a,b,r] of stars){x.globalAlpha=.4+.6*Math.abs(Math.sin(t/900+a*20));x.fillRect(a*W,b*H,r,r)}
+x.globalAlpha=1;x.fillStyle='#fdebc0';x.beginPath();x.arc(W*.11,H*.07,18,0,7);x.fill();
+for(let i=0;i<22;i++){x.globalAlpha=.18;x.fillStyle='#ffc489';x.fillRect((i*97+t/60)%W,H*.7+i*H*.013,30+i%4*16,1.5)}
+sky=sky.filter(p=>p.tx!==undefined||p.y>-60);
+for(const p of sky){if(p.tx!==undefined){p.x+=(p.tx-p.x)*.02;p.y+=(p.ty-p.y)*.02;lamp(p.x,p.y+Math.sin(t/700+p.tx)*2,p.s)}else{p.y-=p.v;p.x+=Math.sin(t/900+p.s)*.4;p.s=Math.max(6,p.s*.996);lamp(p.x,p.y,p.s);if(p.y>H*.68)lamp(p.x,H*1.36-p.y,p.s,.18)}}
+if(!heart&&!busy&&n<5){lamp(W/2,H*.76+Math.sin(t/600)*6,48+Math.sin(t/300)*2)}
+requestAnimationFrame(loop)})(0);
+</script></body></html>
